@@ -33,6 +33,13 @@ const CustomForm = () => {
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
+    mode: "onBlur",
+    defaultValues: {
+      name: "test",
+      email: "test@email.com",
+      password: "123",
+      confirmPassword: "123",
+    },
   });
 
   const onSubmit: SubmitHandler<FormValues> = (data) => {
